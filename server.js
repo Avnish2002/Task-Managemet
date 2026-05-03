@@ -4,6 +4,9 @@ const cors = require("cors");
 
 dotenv.config();
 
+const connectDB = require("./config/db"); // ✅ ADD THIS
+connectDB(); // ✅ VERY IMPORTANT
+
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
@@ -24,4 +27,13 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+});
+
+const { protect } = require("./middleware/authMiddleware");
+
+app.get("/api/protected", protect, (req, res) => {
+  res.json({
+    msg: "You accessed protected route",
+    user: req.user
+  });
 });
